@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <meta name="description" content="Тимур Джакыпов — SMM, контент, съёмка и продвижение брендов.">
+  <title>Тимур Джакыпов — SMM и контент</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4f1e9;
+      --paper2: #ebe7dc;
+      --ink: #211e1b;
+      --muted: #77716a;
+      --red: #b52b20;
+      --red-dark: #8f211a;
+      --line: rgba(33, 30, 27, .15);
+      --white: #fffdf8;
+      --radius: 22px;
+      --max: 1200px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font: inherit
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 64px));
+      margin: auto
+    }
+
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .brand {
+      font: 800 17px Manrope, sans-serif;
+      letter-spacing: -.06em
+    }
+
+    .brand span {
+      color: var(--red)
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      font-size: 13px;
+      color: #514b45
+    }
+
+    nav a {
+      transition: color .2s
+    }
+
+    nav a:hover {
+      color: var(--red)
+    }
+
+    .nav-cta {
+      padding: 11px 17px;
+      border: 1px solid var(--ink);
+      border-radius: 99px;
+      color: var(--ink)
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 0;
+      font-size: 25px;
+      color: var(--ink)
+    }
+
+    .hero {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 36px;
+      padding: 80px 0 92px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .eyebrow,
+    .section-kicker {
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 700
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0
+    }
+
+    h1 {
+      font: 800 clamp(54px, 8.2vw, 112px)/.94 Manrope, sans-serif;
+      letter-spacing: -.085em;
+      margin: 24px 0
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--red)
+    }
+
+    .hero-copy {
+      max-width: 600px;
+      font-size: 17px;
+      line-height: 1.65;
+      color: #5f5952
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 21px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 13px;
+      transition: transform .2s, background .2s
+    }
+
+    .btn:hover {
+      transform: translateY(-3px)
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff
+    }
+
+    .btn-red:hover {
+      background: var(--red-dark)
+    }
+
+    .btn-outline {
+      border: 1px solid var(--line);
+      background: transparent
+    }
+
+    .hero-art {
+      height: 430px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: visible
+    }
+
+    .hero-disc {
+      position: absolute;
+      width: min(34vw, 390px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--red);
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      opacity: .98
+    }
+
+    .hero-disc:after {
+      content: "";
+      position: absolute;
+      inset: 15%;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 50%
+    }
+
+    .hero-number {
+      position: absolute;
+      z-index: 2;
+      font: 800 clamp(150px, 22vw, 245px)/.8 Manrope, sans-serif;
+      letter-spacing: -.12em;
+      color: var(--paper);
+      mix-blend-mode: normal;
+      left: 50%;
+      top: 50%;
+      right: auto;
+      transform: translate(-50%, -50%) rotate(-9deg);
+      white-space: nowrap
+    }
+
+    .hero-stamp {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      bottom: 8%;
+      width: 135px;
+      height: 135px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.5;
+      transform: rotate(-12deg);
+      background: var(--paper)
+    }
+
+    .spark {
+      position: absolute;
+      color: var(--red);
+      font-size: 56px;
+      line-height: 1
+    }
+
+    .spark.one {
+      top: 4%;
+      right: 4%
+    }
+
+    .spark.two {
+      bottom: 2%;
+      right: 8%;
+      font-size: 35px
+    }
+
+    .hero-note {
+      position: absolute;
+      bottom: 30px;
+      left: 0;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    .ticker {
+      background: var(--red);
+      color: #fff;
+      overflow: hidden;
+      padding: 17px 0
+    }
+
+    .ticker-track {
+      white-space: nowrap;
+      font: 700 13px Manrope, sans-serif;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      word-spacing: 18px
+    }
+
+    section {
+      padding: 110px 0
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 42px
+    }
+
+    .section-head h2 {
+      font: 800 clamp(38px, 5vw, 64px)/.98 Manrope, sans-serif;
+      letter-spacing: -.07em;
+      margin: 14px 0 0;
+      max-width: 700px
+    }
+
+    .section-intro {
+      max-width: 330px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 4px
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px
+    }
+
+    .service {
+      padding: 27px 25px 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      min-height: 245px;
+      display: flex;
+      flex-direction: column;
+      transition: background .25s, color .25s, transform .25s
+    }
+
+    .service:hover {
+      background: var(--red);
+      color: white;
+      transform: translateY(-5px);
+      border-color: var(--red)
+    }
+
+    .service-num {
+      font-size: 12px;
+      color: var(--red);
+      font-weight: 700
+    }
+
+    .service:hover .service-num,
+    .service:hover p,
+    .service:hover .tags {
+      color: rgba(255, 255, 255, .75)
+    }
+
+    .service h3 {
+      font: 700 23px Manrope, sans-serif;
+      letter-spacing: -.04em;
+      margin: 42px 0 10px
+    }
+
+    .service p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 320px
+    }
+
+    .tags {
+      margin-top: auto;
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--red)
+    }
+
+    .cases {
+      background: var(--paper2)
+    }
+
+    .case-list {
+      display: grid;
+      gap: 20px
+    }
+
+    .case {
+      background: var(--white);
+      border: 1px solid rgba(33, 30, 27, .08);
+      border-radius: 25px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 30px;
+      overflow: hidden
+    }
+
+    .case-label {
+      font-size: 10px;
+      letter-spacing: .16em;
+      color: var(--red);
+      font-weight: 700;
+      text-transform: uppercase
+    }
+
+    .case h3 {
+      font: 800 clamp(28px, 3.5vw, 43px)/1 Manrope, sans-serif;
+      letter-spacing: -.07em;
+      margin: 16px 0 10px
+    }
+
+    .case-meta {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .case-desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #625c55;
+      margin: 25px 0
+    }
+
+    .case-role {
+      font-size: 12px;
+      line-height: 1.65;
+      border-left: 2px solid var(--red);
+      padding-left: 13px
+    }
+
+    .metrics {
+      display: flex;
+      gap: 26px;
+      margin-top: 25px;
+      flex-wrap: wrap
+    }
+
+    .metric strong {
+      display: block;
+      font: 800 27px Manrope, sans-serif;
+      color: var(--red);
+      letter-spacing: -.06em
+    }
+
+    .metric span {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .07em
+    }
+
+    .reel-area {
+      min-width: 0
+    }
+
+    .reel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px
+    }
+
+    .reel {
+      aspect-ratio: 9/14;
+      background-color: #ded9ce;
+      background-image: linear-gradient(rgba(0, 0, 0, .15), rgba(0, 0, 0, .4)), var(--cover);
+      background-size: cover;
+      background-position: center;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: end;
+      padding: 13px;
+      color: #fff;
+      cursor: pointer;
+      isolation: isolate;
+      transition: transform .22s, box-shadow .22s
+    }
+
+    .reel:before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(181, 43, 32, .08), rgba(25, 22, 20, .72));
+      transition: opacity .22s
+    }
+
+    .reel:nth-child(2):before {
+      background: linear-gradient(160deg, rgba(181, 43, 32, .0), rgba(25, 22, 20, .8))
+    }
+
+    .reel:nth-child(3):before {
+      background: linear-gradient(160deg, rgba(25, 22, 20, .05), rgba(181, 43, 32, .75))
+    }
+
+    \n .reel:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(33, 30, 27, .16)
+    }
+
+    \n .reel:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 3px
+    }
+
+    .reel-content {
+      position: relative;
+      z-index: 1
+    }
+
+    .play {
+      display: none !important;
+    }
+
+    .reel small {
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      opacity: .8
+    }
+
+    .reel b {
+      display: block;
+      font: 700 15px Manrope, sans-serif;
+      line-height: 1.1;
+      margin-top: 5px
+    }
+
+    .reel-hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 12px 0 0
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 70px;
+      align-items: center
+    }
+
+    .about-visual {
+      min-height: 450px;
+      background: var(--red);
+      border-radius: 26px;
+      position: relative;
+      overflow: hidden;
+      padding: 30px;
+      color: white
+    }
+
+    .about-visual:before {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(255, 255, 255, .3);
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%)
+    }
+
+    .about-visual:after {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border: 1px solid rgba(255, 255, 255, .3);
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%)
+    }
+
+    .about-monogram {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(-9deg);
+      font: 800 clamp(90px, 13vw, 160px)/.8 Manrope, sans-serif;
+      letter-spacing: -.12em;
+      color: var(--paper)
+    }
+
+    .about-caption {
+      position: absolute;
+      bottom: 25px;
+      left: 28px;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase
+    }
+
+    .about-copy h2 {
+      font: 800 clamp(38px, 5vw, 62px)/.98 Manrope, sans-serif;
+      letter-spacing: -.07em;
+      margin: 15px 0 22px
+    }
+
+    .about-copy p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #625c55
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 23px;
+      border-top: 1px solid var(--line)
+    }
+
+    .fact strong {
+      display: block;
+      font: 800 28px Manrope, sans-serif;
+      letter-spacing: -.06em;
+      color: var(--red)
+    }
+
+    .fact span {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em
+    }
+
+    .tools {
+      margin-top: 26px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.8
+    }
+
+    .process {
+      background: var(--paper2)
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px
+    }
+
+    .step {
+      border-top: 1px solid var(--ink);
+      padding: 17px 12px 0 0
+    }
+
+    .step-num {
+      font-size: 11px;
+      color: var(--red);
+      font-weight: 700
+    }
+
+    .step h3 {
+      font: 700 20px Manrope, sans-serif;
+      letter-spacing: -.04em;
+      margin: 25px 0 8px
+    }
+
+    .step p {
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 220px
+    }
+
+    .contact {
+      background: var(--red);
+      color: white;
+      padding: 85px 0
+    }
+
+    .contact .section-kicker {
+      color: rgba(255, 255, 255, .7)
+    }
+
+    .contact-inner {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px
+    }
+
+    .contact h2 {
+      font: 800 clamp(45px, 7vw, 86px)/.9 Manrope, sans-serif;
+      letter-spacing: -.08em;
+      margin: 18px 0
+    }
+
+    .contact p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, .8);
+      line-height: 1.6;
+      max-width: 420px
+    }
+
+    .contact .btn {
+      background: var(--paper);
+      color: var(--red)
+    }
+
+    .contact-mail {
+      display: block;
+      margin-top: 16px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .8)
+    }
+
+    footer {
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .backtop {
+      color: var(--red)
+    }
+
+    @media(max-width:850px) {
+      .wrap {
+        width: min(100% - 40px, var(--max))
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 75px 0 95px
+      }
+
+      .hero-art {
+        height: 300px;
+        grid-row: 1
+      }
+
+      .hero-disc {
+        width: 270px;
+        right: 18%;
+        top: 0
+      }
+
+      .hero-number {
+        font-size: 160px;
+        right: 19%;
+        top: 32%
+      }
+
+      .hero-stamp {
+        left: 12%;
+        bottom: 0;
+        width: 105px;
+        height: 105px
+      }
+
+      .hero-copy {
+        max-width: 650px
+      }
+
+      .case {
+        grid-template-columns: 1fr
+      }
+
+      .reel-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .about {
+        gap: 35px
+      }
+
+      .about-visual {
+        min-height: 360px
+      }
+    }
+
+    @media(max-width:620px) {
+      .wrap {
+        width: calc(100% - 36px)
+      }
+
+      .topbar {
+        height: 66px
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        z-index: 20;
+        top: 66px;
+        left: 0;
+        right: 0;
+        padding: 22px 18px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px
+      }
+
+      nav.open {
+        display: flex
+      }
+
+      nav .nav-cta {
+        text-align: center
+      }
+
+      .menu-btn {
+        display: block
+      }
+
+      .hero {
+        padding: 55px 0 78px;
+        gap: 5px
+      }
+
+      .hero-art {
+        height: 230px
+      }
+
+      .hero-disc {
+        width: 205px;
+        left: 50%;
+        top: 50%;
+        right: auto;
+        transform: translate(-50%, -50%)
+      }
+
+      .hero-number {
+        font-size: 132px;
+        left: 50%;
+        top: 50%;
+        right: auto;
+        transform: translate(-50%, -50%) rotate(-9deg)
+      }
+
+      .hero-stamp {
+        width: 82px;
+        height: 82px;
+        font-size: 9px;
+        left: 5%;
+        bottom: 0
+      }
+
+      .spark.one {
+        font-size: 36px
+      }
+
+      h1 {
+        font-size: clamp(48px, 14vw, 76px);
+        margin: 18px 0
+      }
+
+      .hero-copy {
+        font-size: 15px
+      }
+
+      .hero-note {
+        font-size: 9px;
+        bottom: 24px
+      }
+
+      section {
+        padding: 75px 0
+      }
+
+      .section-head {
+        display: block;
+        margin-bottom: 28px
+      }
+
+      .section-head h2 {
+        font-size: 42px
+      }
+
+      .section-intro {
+        margin-top: 15px
+      }
+
+      .services {
+        grid-template-columns: 1fr
+      }
+
+      .service {
+        min-height: 205px
+      }
+
+      .service h3 {
+        margin-top: 28px
+      }
+
+      .case {
+        padding: 21px;
+        border-radius: 19px;
+        gap: 20px
+      }
+
+      .case h3 {
+        font-size: 33px
+      }
+
+      .reel-grid {
+        gap: 7px
+      }
+
+      .reel {
+        padding: 8px;
+        border-radius: 10px
+      }
+
+      .play {
+        width: 27px;
+        height: 27px;
+        margin-bottom: 24px
+      }
+
+      .reel b {
+        font-size: 11px
+      }
+
+      .reel small {
+        font-size: 7px
+      }
+
+      .metrics {
+        gap: 18px
+      }
+
+      .metric strong {
+        font-size: 23px
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        gap: 30px
+      }
+
+      .about-visual {
+        min-height: 300px
+      }
+
+      .about-monogram {
+        font-size: 125px
+      }
+
+      .about-copy h2 {
+        font-size: 43px
+      }
+
+      .facts {
+        gap: 8px
+      }
+
+      .fact strong {
+        font-size: 24px
+      }
+
+      .fact span {
+        font-size: 9px
+      }
+
+      .steps {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 25px
+      }
+
+      .step h3 {
+        margin-top: 17px
+      }
+
+      .contact {
+        padding: 70px 0
+      }
+
+      .contact-inner {
+        display: block
+      }
+
+      .contact h2 {
+        font-size: 55px
+      }
+
+      .contact .actions {
+        margin-top: 24px
+      }
+
+      footer {
+        font-size: 10px;
+        flex-wrap: wrap
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      *,
+      *:before,
+      *:after {
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top">ТИМУР<span>.</span></a>
+    <nav id="nav">
+      <a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#about">Обо мне</a><a href="#process">Процесс</a>
+      <a class="nav-cta" href="#contact">Обсудить проект</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">SMM · контент · визуал</div>
+        <h1>Делаю соцсети <em>заметными.</em></h1>
+        <p class="hero-copy">Помогаю брендам находить свою аудиторию через стратегию, цепляющий контент и системное
+          продвижение. От идеи и съёмки до публикации и анализа результата.</p>
+        <div class="actions">
+          <a class="btn btn-red" href="#cases">Смотреть кейсы </a>
+          <a class="btn btn-outline" href="#contact">Обсудить проект</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Абстрактная красная графика">
+        <div class="hero-disc"></div>
+        <div class="hero-number"></div>
+        <div class="hero-stamp">ИДЕЯ<br> КОНТЕНТ<br> РЕЗУЛЬТАТ</div>
+        <div class="spark one">✳</div>
+        <div class="spark two">✳</div>
+      </div>
+      <div class="hero-note">Бишкек · Кыргызстан / открыт к удалённым проектам</div>
+    </div>
+
+    <div class="ticker">
+      <div class="wrap ticker-track">СТРАТЕГИЯ ✳ СЪЁМКА ✳ МОНТАЖ ✳ ДИЗАЙН ✳ ПРОДВИЖЕНИЕ ✳ АНАЛИТИКА ✳</div>
+    </div>
+
+    <section id="services" class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 / Чем я помогу</div>
+          <h2>От первой идеи<br>до результата.</h2>
+        </div>
+        <p class="section-intro">Закрываю не только публикации. Выстраиваю понятную систему контента, которая работает
+          на задачи бренда.</p>
+      </div>
+      <div class="services">
+        <article class="service"><span class="service-num">01 / ПЛАН</span>
+          <h3>SMM-стратегия</h3>
+          <p>Аудит соцсетей, анализ аудитории и конкурентов, позиционирование и план продвижения.</p>
+          <div class="tags">Аудит · Стратегия · KPI</div>
+        </article>
+        <article class="service"><span class="service-num">02 / КОНТЕНТ</span>
+          <h3>Ведение соцсетей</h3>
+          <p>Контент-план, тексты, визуальная концепция, публикации и коммуникация с аудиторией.</p>
+          <div class="tags">Контент · Дизайн · Комьюнити</div>
+        </article>
+        <article class="service"><span class="service-num">03 / РОСТ</span>
+          <h3>Продвижение и аналитика</h3>
+          <p>Рекламные креативы, тестирование гипотез, запуск кампаний и анализ эффективности.</p>
+          <div class="tags">Реклама · Креативы · Отчёты</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="cases" class="cases">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 / Избранные кейсы</div>
+            <h2>Контент с характером.<br>Работа с задачей.</h2>
+          </div>
+          <p class="section-intro">Несколько направлений, в которых я работаю. Вместо выдуманных цифр здесь оставлены
+            места для реальных результатов и видео.</p>
+        </div>
+        <div class="case-list">
+          <article class="case">
+            <div>
+              <div class="case-label">Кейс 01 / Автоуслуги</div>
+              <h3>Ruli Prost</h3>
+              <div class="case-meta">Обучение вождению · SMM / контент</div>
+              <p class="case-desc">Коммуникация для аудитории, у которой уже есть права, но не хватает уверенности за
+                рулём. Акцент на понятной диагностике, реальных страхах и постепенном возвращении уверенности.</p>
+              <div class="case-role"><b>Моя роль</b><br>Идеи и сценарии Reels, съёмка, монтаж, сторис и контентная
+                логика продвижения.</div>
+              <div class="metrics">
+                <div class="metric"><strong>542K</strong><span>просмотров Reels*</span></div>
+                <div class="metric"><strong>800+</strong><span>просмотров Stories*</span></div>
+              </div>
+              <p class="reel-hint">* Зафиксированные показатели из одного из периодов работы. Добавь дату и контекст
+                перед публикацией.</p>
+            </div>
+            <div class="reel-area">
+              <div class="reel-grid">
+                <a class="reel" href="https://www.instagram.com/reel/DewUSCgNr28/?jplx=NGFza2k4bmhhenpw" target="_blank"
+                  rel="noopener" aria-label="Открыть видео в Instagram" style="--cover:url('./image/ruli-01.jpg.jpg')">
+                  <div class="reel-content">
+                    <div class="play">▶</div><small>Reels / 01</small><b>Уверенность за рулём</b>
+                  </div>
+                </a>
+                <a class="reel" href="https://www.instagram.com/reel/Dcx3WrItW58/?fqnt=ZHprMnlvNm5qdnZw" target="_blank"
+                  rel="noopener" aria-label="Открыть видео в Instagram" style="--cover:url('./image/ruli-02.jpg.jpg')">
+                  <div class="reel-content">
+                    <div class="play">▶</div><small>Reels / 02</small><b>Разбор ситуации</b>
+                  </div>
+                </a>
+                <a class="reel" href="https://www.instagram.com/reel/DewUbP0NaE2/?bqrl=MW11cTQzMzF3bzYwMA=="
+                  target="_blank" rel="noopener" aria-label="Открыть видео в Instagram"
+                  style="--cover:url('./image/ruli-03.jpg.jpg')">
+                  <div class="reel-content">
+                    <div class="play">▶</div><small>Reels / 03</small><b>Диагностика</b>
+                  </div>
+                </a>
+              </div>
+              <p class="reel-hint"></p>
+            </div>
+          </article>
+          <article class="case">
+            <div>
+              <div class="case-label">Кейс 02 / Развлечения</div>
+              <h3>Apex SimRacing</h3>
+              <div class="case-meta">Симрейсинг-клуб · SMM / креативы</div>
+              <p class="case-desc">Продвижение клуба через эмоции совместной игры, игровые сценарии и специальные
+                предложения для компаний друзей. Контент показывает не просто оборудование, а повод провести время
+                вместе.</p>
+              <div class="case-role"><b>Моя роль</b><br>Концепции Reels, рекламные тексты, визуальные креативы и
+                оформление акций.</div>
+              <div class="metrics">
+                <div class="metric"><strong>447К</strong><span>просмотров Reels*</span></div>
+                <div class="metric"><strong>600+</strong><span>просмотров Stories*</span></div>
+              </div>
+            </div>
+            <div class="reel-area">
+              <div class="reel-grid">
+                <a class="reel" href="https://www.instagram.com/reel/DfFJBLCCtF-/?cnvx=MXYwc3o1eDF1bDZ2dg=="
+                  target="_blank" rel="noopener" aria-label="Открыть видео в Instagram"
+                  style="--cover:url('./image/apex-01.jpg.jpg')">
+                  <div class="reel-content">
+                    <div class="play">▶</div><small>Reels / 04</small><b>Гонка с друзьями</b>
+                  </div>
+                </a>
+                <a class="reel" href="https://www.instagram.com/reel/Dd_itSQB-Ff/?dmpr=MTN2cHUzOG50c3pmeA=="
+                  target="_blank" rel="noopener" aria-label="Открыть видео в Instagram"
+                  style="--cover:url('./image/apex-02.jpg.jpg')">
+                  <div class="reel-content">
+                    <div class="play">▶</div><small>Reels / 05</small><b>Выбор симулятора</b>
+                  </div>
+                </a>
+                <a class="reel" href="https://www.instagram.com/reel/DgAbdhfoWIU/?knvt=eXFnMzk4aTR5dnJl" target="_blank"
+                  rel="noopener" aria-label="Открыть видео в Instagram" style="--cover:url('./image/apex-03.jpg .jpg')">
+                  <div class="reel-content">
+                    <div class="play">▶</div><small>Reels / 06</small><b>Спецпредложение</b>
+                  </div>
+                </a>
+              </div>
+              <p class="reel-hint"></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="wrap">
+      <div class="about">
+        <div class="about-visual">
+          <div class="about-monogram">•ᴗ•</div>
+          <div class="about-caption">SMM · video · design</div>
+          <div class="spark" style="top:24px;right:25px;color:#fff">✳</div>
+        </div>
+        <div class="about-copy">
+          <div class="section-kicker">03 / Обо мне</div>
+          <h2>Не просто посты.<br>Система для бренда.</h2>
+          <p>Я Тимур Джакыпов, SMM-специалист и контент-креатор. Работаю на стыке стратегии, визуала и
+            видеопроизводства: помогаю упаковывать идеи в понятный контент и доводить его до публикации.</p>
+          <p>В работе для меня важны логика, цель каждого материала и единый визуальный язык бренда. Могу подключиться к
+            отдельной съёмке или взять на себя регулярное создание контента.</p>
+          <div class="facts">
+            <div class="fact"><strong>2+</strong><span>года в дизайне</span></div>
+            <div class="fact"><strong>360°</strong><span>контентный цикл</span></div>
+            <div class="fact"><strong>KG / RU</strong><span>языки контента</span></div>
+          </div>
+          <div class="tools"><b>Инструменты:</b> Figma · CapCut · Meta Ads Manager · DJI Osmo Pocket · AI-инструменты
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="process">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">04 / Процесс</div>
+            <h2>Как будем работать.</h2>
+          </div>
+          <p class="section-intro">Без хаоса и публикаций ради публикаций. Каждый этап опирается на задачу проекта.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">01</div>
+            <h3>Знакомимся</h3>
+            <p>Обсуждаем продукт, цели, аудиторию и ожидания от работы.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">02</div>
+            <h3>Строим план</h3>
+            <p>Провожу аудит и предлагаю стратегию, рубрики и формат работы.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">03</div>
+            <h3>Запускаем</h3>
+            <p>Готовлю контент, согласовываю материалы и запускаю продвижение.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">04</div>
+            <h3>Улучшаем</h3>
+            <p>Анализирую результаты, проверяю гипотезы и корректирую план.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <div class="section-kicker">05 / Начнём с разговора</div>
+          <h2>Есть задача?<br>Обсудим.</h2>
+          <p>Расскажите о бренде, продукте и том, чего хотите добиться. Предложу подходящий формат работы.</p>
+        </div>
+        <div>
+          <a class="btn" href="https://t.me/thevettis" target="_blank" rel="noopener">
+            Написать в Telegram ↗
+          </a>
+          <a class="contact-mail" href="https://t.me/thevettis" target="_blank" rel="noopener">
+            @thevettis
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="wrap"><span>© <span id="year"></span> Тимур Джакыпов · SMM / контент</span><a class="backtop"
+      href="#top">Наверх ↑</a></footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('nav');
+    menuBtn.addEventListener('click', () => { const open = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? '×' : '☰'; });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = '☰'; }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
